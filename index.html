@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تعلم قراءة الأمازيغية - 4AM</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f4f7f6; color: #1e293b; padding: 16px; max-width: 640px; margin: 0 auto; }
+    header { background: linear-gradient(135deg, #0f766e, #115e59); color: white; padding: 20px; border-radius: 16px; text-align: center; margin-bottom: 16px; }
+    header h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    header p { font-size: 0.9rem; opacity: 0.92; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .tab { padding: 11px 6px; border: none; border-radius: 12px; background: #e2e8f0; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+    .tab.active { background: #0f766e; color: white; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .card { background: white; border-radius: 14px; padding: 14px 8px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.06); cursor: pointer; transition: transform 0.12s; }
+    .card:active { transform: scale(0.97); }
+    .tifinagh { font-size: 2.2rem; color: #0f766e; font-weight: bold; margin-bottom: 4px; }
+    .sound { font-size: 0.95rem; font-weight: bold; color: #334155; }
+    .latin { font-size: 0.8rem; color: #64748b; }
+    .word-card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; }
+    .word-tf { font-size: 1.65rem; color: #0f766e; font-weight: bold; }
+    .word-info { text-align: left; }
+    .quiz-box { background: white; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .quiz-letter { font-size: 4rem; color: #0f766e; font-weight: bold; margin: 16px 0; }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .opt-btn { padding: 14px; border: 2px solid #cbd5e1; border-radius: 12px; background: white; font-size: 1.05rem; font-weight: bold; cursor: pointer; }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+    .next-btn { padding: 12px 22px; background: #0f766e; color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+    .reset-btn { padding: 12px 16px; background: #e2e8f0; color: #334155; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: bold; cursor: pointer; }
+    .score { font-weight: bold; color: #0f766e; margin-top: 12px; }
+    .hint { font-size: 0.82rem; color: #64748b; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ⴰⵣⵓⵍ — تعلم قراءة الأمازيغية</h1>
+    <p>تطبيق مبسط للسنة الرابعة متوسط (4AM)</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('letters', this)">الحروف</button>
+    <button class="tab" onclick="showTab('words', this)">كلمات</button>
+    <button class="tab" onclick="showTab('sentences', this)">جمل 4AM</button>
+    <button class="tab" onclick="showTab('quiz', this)">اختبار</button>
+  </div>
+
+  <div id="letters" class="section active">
+    <div class="grid" id="lettersGrid"></div>
+    <p class="hint">اضغط على أي حرف لمحاولة نطقه صوتياً.</p>
+  </div>
+
+  <div id="words" class="section">
+    <div id="wordsList"></div>
+  </div>
+
+  <div id="sentences" class="section">
+    <div id="sentencesList"></div>
+  </div>
+
+  <div id="quiz" class="section">
+    <div class="quiz-box">
+      <p>ما هو نطق هذا الحرف؟</p>
+      <div class="quiz-letter" id="quizLetter">ⴰ</div>
+      <div class="options" id="quizOptions"></div>
+      <p id="quizFeedback" style="margin-top:12px; font-weight:bold;"></p>
+      <div class="actions">
+        <button class="next-btn" onclick="nextQuestion()">حرف جديد</button>
+        <button class="reset-btn" onclick="resetScore()">تصفير النتيجة</button>
+      </div>
+      <div class="score" id="scoreText">النتيجة: 0 / 0</div>
+    </div>
+  </div>
+
+  <script>
+    const letters = [
+      { t: 'ⴰ', a: 'أ / ا', l: 'a' }, { t: 'ⴱ', a: 'ب', l: 'b' }, { t: 'ⴳ', a: 'ڨ', l: 'g' },
+      { t: 'ⴷ', a: 'د', l: 'd' }, { t: 'ⴹ', a: 'ض', l: 'ḍ' }, { t: 'ⴻ', a: 'إ / ء', l: 'e' },
+      { t: 'ⴼ', a: 'ف', l: 'f' }, { t: 'ⴽ', a: 'ك', l: 'k' }, { t: 'ⵀ', a: 'هـ', l: 'h' },
+      { t: 'ⵃ', a: 'ح', l: 'ḥ' }, { t: 'ⵄ', a: 'ع', l: 'ɛ' }, { t: 'ⵅ', a: 'خ', l: 'x' },
+      { t: 'ⵇ', a: 'ق', l: 'q' }, { t: 'ⵉ', a: 'إي / ي', l: 'i' }, { t: 'ⵊ', a: 'ج', l: 'j' },
+      { t: 'ⵍ', a: 'ل', l: 'l' }, { t: 'ⵎ', a: 'م', l: 'm' }, { t: 'ⵏ', a: 'ن', l: 'n' },
+      { t: 'ⵓ', a: 'أو / و', l: 'u' }, { t: 'ⵔ', a: 'ر', l: 'r' }, { t: 'ⵖ', a: 'غ', l: 'ɣ' },
+      { t: 'ⵙ', a: 'س', l: 's' }, { t: 'ⵚ', a: 'ص', l: 'ṣ' }, { t: 'ⵛ', a: 'ش', l: 'c' },
+      { t: 'ⵜ', a: 'ت', l: 't' }, { t: 'ⵟ', a: 'ط', l: 'ṭ' }, { t: 'ⵡ', a: 'و', l: 'w' },
+      { t: 'ⵢ', a: 'ي', l: 'y' }, { t: 'ⵣ', a: 'ز', l: 'z' }, { t: 'ⵥ', a: 'ز مفخمة', l: 'ẓ' }
+    ];
+
+    const words = [
+      { t: 'ⴰⵣⵓⵍ', ar: 'أهلاً / سلام', read: 'azul' },
+      { t: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', ar: 'الأمازيغية', read: 'tamaziɣt' },
+      { t: 'ⴰⵖⴻⵔⴱⴰⵣ', ar: 'المدرسة', read: 'aɣerbaz' },
+      { t: 'ⴰⵏⴻⵍⵎⴰⴷ', ar: 'التلميذ', read: 'anelmad' },
+      { t: 'ⵜⴰⵎⵓⵔⵜ', ar: 'الوطن / البلد', read: 'tamurt' },
+      { t: 'ⵉⵎⵎⴰ', ar: 'أمي', read: 'imma' },
+      { t: 'ⴱⴰⴱⴰ', ar: 'أبي', read: 'baba' },
+      { t: 'ⴰⴷⵍⵉⵙ', ar: 'الكتاب', read: 'adlis' }
+    ];
+
+    const sentences = [
+      { t: 'ⵜⴰⵖⵓⵔⵉ ⴷ ⵜⴰⴼⴰⵡⵜ', ar: 'العلم نور', read: 'taɣuri d tafawt' },
+      { t: 'ⵜⴰⵎⴰⵣⵉⵖⵜ ⴷ ⵜⵓⵜⵍⴰⵢⵜ ⵏⵏⴻⵖ', ar: 'الأمازيغية لغتنا', read: 'tamaziɣt d tutlayt nneɣ' },
+      { t: 'ⴰⵔⵔⴰⵡ ⵉⵜⵜⵖⴰⵔⴰ', ar: 'التلميذ يدرس', read: 'arraw itteɣara' }
+    ];
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'fr-FR';
+        speechSynthesis.cancel();
+        speechSynthesis.speak(utter);
+      }
+    }
+
+    document.getElementById('lettersGrid').innerHTML = letters.map(x => `
+      <div class="card" onclick="speakText('${x.l}')">
+        <div class="tifinagh">${x.t}</div>
+        <div class="sound">${x.a}</div>
+        <div class="latin">${x.l}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('wordsList').innerHTML = words.map(w => `
+      <div class="word-card" onclick="speakText('${w.read}')">
+        <div>
+          <div class="word-tf">${w.t}</div>
+          <div class="latin">${w.read}</div>
+        </div>
+        <div class="word-info"><strong>${w.ar}</strong></div>
+      </div>
+    `).join('');
+
+    document.getElementById('sentencesList').innerHTML = sentences.map(s => `
+      <div class="word-card" onclick="speakText('${s.read}')">
+        <div>
+          <div class="word-tf">${s.t}</div>
+          <div class="latin">${s.read}</div>
+        </div>
+        <div class="word-info"><strong>${s.ar}</strong></div>
+      </div>
+    `).join('');
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    let current = null;
+    let score = Number(localStorage.getItem('tamazight_score') || 0);
+    let total = Number(localStorage.getItem('tamazight_total') || 0);
+    let answered = false;
+
+    function updateScoreText() {
+      document.getElementById('scoreText').textContent = `النتيجة: ${score} / ${total}`;
+      localStorage.setItem('tamazight_score', score);
+      localStorage.setItem('tamazight_total', total);
+    }
+
+    function resetScore() {
+      score = 0;
+      total = 0;
+      updateScoreText();
+    }
+
+    function nextQuestion() {
+      answered = false;
+      document.getElementById('quizFeedback').textContent = '';
+      current = letters[Math.floor(Math.random() * letters.length)];
+      document.getElementById('quizLetter').textContent = current.t;
+
+      let opts = [current];
+      while (opts.length < 4) {
+        let r = letters[Math.floor(Math.random() * letters.length)];
+        if (!opts.some(item => item.a === r.a)) opts.push(r);
+      }
+      opts.sort(() => Math.random() - 0.5);
+
+      document.getElementById('quizOptions').innerHTML = opts.map(o => `
+        <button class="opt-btn" onclick="checkAnswer('${o.a}', this)">${o.a} (${o.l})</button>
+      `).join('');
+    }
+
+    function checkAnswer(val, btn) {
+      if (answered) return;
+      answered = true;
+      total++;
+      if (val === current.a) {
+        score++;
+        btn.classList.add('correct');
+        document.getElementById('quizFeedback').textContent = 'أحسنت! إجابة صحيحة';
+      } else {
+        btn.classList.add('wrong');
+        document.getElementById('quizFeedback').textContent = `خطأ! الصحيح هو: ${current.a} (${current.l})`;
+      }
+      updateScoreText();
+    }
+
+    updateScoreText();
+    nextQuestion();
+  </script>
+</body>
+</html>
