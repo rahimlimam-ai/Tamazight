@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azul – تعلّم قراءة الأمازيغية</title>
+<style>
+:root{--blue:#1d5fa8;--green:#1f8a5b;--yellow:#f2b632;--red:#d64545;--bg:#f2f5f8;--card:#fff;--ink:#1b2733;--mut:#6b7a89;--line:#e3e9ef;--sh:0 4px 16px rgba(20,50,80,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a24;--card:#192836;--ink:#edf2f6;--mut:#92a3b3;--line:#27394a;--sh:0 4px 16px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
+header{background:linear-gradient(135deg,var(--blue),var(--green));color:#fff;padding:14px 16px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;border-bottom:4px solid var(--yellow)}
+body.t header{background:linear-gradient(135deg,#7a3e0c,#c9741a)}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--yellow);color:#1b2733;display:grid;place-items:center;font-weight:800;font-size:17px;font-family:Georgia,serif}
+.brand{flex:1}.brand b{display:block;font-size:20px;letter-spacing:.5px}.brand small{opacity:.9;font-size:13px}
+.chip{background:#ffffff30;border-radius:20px;padding:6px 12px;font-size:13px;display:none}body.t .chip{display:block}
+.mode{background:#fff;color:#1b2733;border:0;border-radius:22px;padding:9px 14px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+main{max-width:960px;margin:auto;padding:16px}
+.page{display:none}.page.on{display:block;animation:f .25s}@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.hint{text-align:center;color:var(--mut);margin:4px 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.lt,.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);border:1px solid var(--line)}
+.lt{padding:14px 10px;text-align:center;position:relative}
+.lt.done,.row2.done,.card.done{border-inline-start:5px solid var(--green)}
+.lg{width:74px;height:74px;margin:0 auto 6px;border-radius:22px;background:linear-gradient(135deg,var(--blue),var(--green));color:#fff;font-size:42px;font-weight:700;display:grid;place-items:center;direction:ltr}
+.la{color:var(--blue);font-size:19px;font-weight:600;margin-bottom:8px}
+.ex{direction:ltr;font-size:19px;font-weight:700;margin:10px 0 2px}.ex small{display:block;direction:rtl;color:var(--mut);font-weight:400;font-size:13px}
+.row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0}
+.pb{border:0;border-radius:22px;padding:9px 14px;background:var(--green);color:#fff;font-size:15px;font-family:inherit;cursor:pointer;font-weight:600}.pb.y{background:var(--yellow);color:#1b2733}.pb.gr{background:#8794a1}
+.rc{display:inline-flex;gap:5px}
+.rb{border:1.5px solid var(--red);color:var(--red);background:transparent;border-radius:20px;padding:7px 11px;font-size:14px;font-family:inherit;cursor:pointer}
+.rb.on{background:var(--red);color:#fff;animation:p 1s infinite}@keyframes p{50%{opacity:.55}}
+.rb.pl{border-color:var(--green);color:var(--green)}.rb.dl{border-color:var(--mut);color:var(--mut)}
+.story{margin:12px 0;padding:0;overflow:hidden}
+.story>.hd{padding:16px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.story .num{width:38px;height:38px;border-radius:12px;background:var(--yellow);color:#1b2733;font-weight:800;display:grid;place-items:center}
+.story h3{margin:0;font-size:19px;direction:ltr;flex:1;text-align:left}.story .g{color:var(--mut);font-size:14px}
+.story .bd{display:none;padding:0 16px 16px;border-top:1px dashed var(--line)}.story.open .bd{display:block}
+.txt{direction:ltr;text-align:left;font-size:22px;line-height:2.3;margin:12px 0}
+.w{cursor:pointer;padding:2px 4px;border-radius:8px;transition:.15s}.w:hover{background:#f2b63266}.w.hl{background:var(--yellow);color:#1b2733}
+.wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-top:10px}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.row2 b{direction:ltr;font-size:17px}.row2 small{color:var(--mut)}
+.task{padding:22px;text-align:center}
+.bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));transition:.4s}
+.big{direction:ltr;font-size:56px;font-weight:800;color:var(--blue);margin:14px 0 4px}
+.ar{font-size:30px;color:var(--green);font-weight:600}.mean{font-size:20px;color:var(--mut);margin:6px}
+.msg{min-height:34px;font-size:21px;margin:10px;font-weight:600}.ok{color:var(--green)}.no{color:var(--red)}
+.done-box{padding:40px 10px}.done-box .e{font-size:64px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);z-index:5}
+nav button{flex:1;border:0;background:none;padding:9px 2px 11px;color:var(--mut);font-family:inherit;font-size:13px;cursor:pointer}
+nav button span{display:block;font-size:22px}nav button.on{color:var(--blue);font-weight:700;box-shadow:inset 0 -3px 0 var(--yellow)}
+body.t nav button.on{color:#c9741a}
+input[type=search],textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:15px;background:var(--card);color:var(--ink);font-family:inherit}
+textarea{height:120px;direction:ltr}.tb{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.pad{padding:16px;margin:12px 0}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#1b2733;color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none;z-index:9;font-size:15px}#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Az</div>
+  <div class="brand"><b>Azul</b><small id="sub">تعلّم قراءة الأمازيغية بالحروف اللاتينية</small></div>
+  <div class="chip" id="chip"></div>
+  <button class="mode" id="modeBtn" onclick="toggleMode()">👨‍🏫 وضع المعلم</button>
+</header>
+<main>
+  <section class="page" id="p-letters"><div class="hint" id="h-letters"></div><div class="grid" id="letters"></div></section>
+  <section class="page" id="p-stories"><div class="hint" id="h-stories"></div><div id="stories"></div></section>
+  <section class="page" id="p-tasks"><div class="card task" id="task"></div></section>
+  <section class="page" id="p-words">
+    <div class="card pad"><h3>✏️ قائمة كلماتك <span id="wcount" style="font-size:15px;color:var(--mut)"></span></h3>
+      <p>القائمة الحالية تحوي كلمات تجريبية فقط. أضف كلماتك الـ500 بإحدى الطرق:</p>
+      <b>1) إضافة كلمة كلمة</b>
+      <div class="tb" style="margin-top:8px"><input type="search" id="qw" placeholder="الكلمة (axxam)" dir="ltr" style="flex:1;min-width:120px"><input type="search" id="qa" placeholder="بالعربية (أخّام) – اختياري" style="flex:1;min-width:120px"><input type="search" id="qm" placeholder="المعنى (بيت) – اختياري" style="flex:1;min-width:120px"><button class="pb" onclick="addWord()">➕ أضف</button></div>
+      <b>2) رفع ملف</b> (txt أو csv، كل كلمة في سطر)
+      <div class="row" style="justify-content:flex-start;margin:8px 0"><button class="pb y" onclick="$('wf').click()">📂 اختر ملف</button></div><input type="file" id="wf" accept=".txt,.csv" hidden onchange="importWords(this.files[0])">
+      <b>3) لصق القائمة كاملة</b><p style="margin:4px 0;color:var(--mut)">كل سطر: <span dir="ltr">axxam|أخّام|بيت</span> — أو الكلمة وحدها <span dir="ltr">axxam</span> — ويقبل أيضاً الفاصلة أو Tab بين الأعمدة</p>
+      <textarea id="wl"></textarea><div class="row"><button class="pb" onclick="saveWords()">حفظ القائمة</button><button class="pb gr" onclick="resetWords()">الكلمات التجريبية</button></div></div>
+    <div class="tb"><input type="search" id="q" placeholder="ابحث عن كلمة..." oninput="fillWords()" style="flex:1"><label><input type="checkbox" id="onlyNew" onchange="fillWords()"> غير المسجّل فقط</label></div>
+    <div class="wg" id="wlist"></div>
+  </section>
+  <section class="page" id="p-backup">
+    <div class="card pad"><h3>📊 تقدّم التسجيل</h3><div class="bar"><i id="pbar"></i></div><p id="pstat"></p></div>
+    <div class="card pad"><h3>💾 نسخة احتياطية</h3><p>احفظ كل تسجيلاتك في ملف، أو انقلها إلى جهاز أخيك.</p>
+      <div class="row"><button class="pb" onclick="exportAll()">⬇ تصدير</button><button class="pb y" onclick="document.getElementById('imp').click()">⬆ استيراد</button></div>
+      <input type="file" id="imp" accept=".json" hidden onchange="importAll(this.files[0])"></div>
+    <div class="card pad"><h3>⚙️ إعدادات</h3><div class="row"><button class="pb gr" onclick="changePin()">🔑 تغيير الرمز السري</button><button class="pb gr" onclick="resetDay()">🔄 إعادة مهام اليوم</button></div></div>
+  </section>
+</main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+
+<script>
+/* ================= بيانات الحروف: [حرف, بالعربية, كلمة مثال, معنى المثال] ================= */
+const LETTERS=[
+["a","أ / َ","asif","واد"],["b","ب","baba","أبي"],["c","ش","aceṭṭiḍ","مكنسة"],
+["d","د","adrar","جبل"],["ḍ","ض (مفخّمة)","aḍar","قدم"],["e","ـِ (صوت خفيف)","ddem","خُذ"],
+["f","ف","afus","يد"],["g","ڨ (كالجيم المصرية)","aggur","قمر"],["ɣ","غ","aɣyul","حمار"],
+["h","ه","hedṛen","تكلّموا"],["ḥ","ح","aḥeddad","حدّاد"],["i","إ / ي قصيرة","ixef","رأس"],
+["j","ج (فرنسية)","ajeǧǧig","زهرة"],["k","ك","akal","أرض"],["l","ل","lxir","خير"],
+["m","م","amcic","قط"],["n","ن","anu","بئر"],["q","ق","aqjun","كلب"],
+["r","ر","arraw","أولاد"],["ṛ","ر (مفخّمة)","ṛebbi","ربّي"],["s","س","asegwas","سنة"],
+["ṣ","ص","ṣṣbeḥ","الصباح"],["t","ت","tafat","ضوء"],["ṭ","ط","aṭas","كثير"],
+["u","و (ضمّة / أو)","ul","قلب"],["w","و","awal","كلمة"],["x","خ","axxam","بيت"],
+["y","ي","yiwen","واحد"],["z","ز","azrem","ثعبان"],["ẓ","ظ","aẓar","جذر"],["ɛ","ع","ɛmi","عمّي"]
+];
+
+/* ================= الكلمات الافتراضية (استبدلها بكلماتك الـ500 من الصندوق في الصفحة 3) ================= */
+const DEFAULT_WORDS=`aman|أمان|ماء
+axxam|أخّام|بيت
+tafat|تافات|ضوء
+afus|أفوس|يد
+aqjun|أقجون|كلب
+amcic|أمشيش|قط
+adrar|أدرار|جبل
+asif|أسيف|واد
+aɣyul|أغيول|حمار
+aggur|أڨّور|قمر
+yiṭij|يِطيج|شمس
+itri|إتري|نجمة
+akal|أكال|أرض
+ixef|إخف|رأس
+ul|أول|قلب
+taɣect|تاغَشت|عنزة
+aɣersiw|أغرسيو|حيوان
+tamurt|تامورت|بلاد
+taddart|تادّارت|قرية
+tamɣart|تامغارت|عجوز
+amɣar|أمغار|شيخ
+aqcic|أقشيش|ولد
+taqcict|تاقشيشت|بنت
+yimma|يِمّا|أمي
+baba|بابا|أبي
+atmaten|أتماتن|إخوة
+yiwen|يِوان|واحد
+sin|سين|اثنان
+kraḍ|كراض|ثلاثة
+kkuẓ|كّوز|أربعة
+smmus|سمّوس|خمسة
+aṭas|أطاس|كثير
+cwiṭ|شويط|قليل
+meqqṛen|مقّرن|كبير
+meẓẓiyen|مزّيان|صغير
+yeṛẓa|يرزا|انكسر
+iṛuḥ|إروح|ذهب
+yusa|يوسا|جاء
+yečča|يتشّا|أكل
+yeswa|يسوا|شرب
+yenna|ينّا|قال
+yeẓra|يزرا|رأى
+yeṭṭes|يطّس|نام
+yefṛeḥ|يفرح|فرح
+awal|أوال|كلمة
+tabrat|تابرات|رسالة
+adlis|أدليس|كتاب
+tamawt|تاماوت|ذاكرة
+asegwas|أسڨواس|سنة
+ass|أسّ|يوم
+iḍ|إض|ليل
+ṣṣbeḥ|الصباح|صباح
+tamezgida|تامزڨيدا|مسجد
+lemmer|لمّر|لو
+ṭṭbib|الطبيب|طبيب
+tagmat|تاڨمات|أخوّة
+asafar|أسافار|دواء
+agrud|أڨرود|بيضة`;
+
+/* ================= القصص (يُستحسن مراجعتها وتعديلها على لهجتكم) ================= */
+const STORIES=[
+{t:"1. Aɣyul d wuccen",g:"الحمار الذكي ينجو من الذئب.",x:"Yiwen wass, aɣyul yella ɣer tala. Yusa-d uccen, yenna-yas: Ad kečč ass-a! Aɣyul yenna: Ur iyi-ččet ara, ẓẓay ṭṭerf-iw yeqqen. Ma tebɣiḍ ad iyi-tččeḍ, ssken-iyi ɣef uḍar-iw. Uccen yeqqim, yezzi ɣer uḍar n uɣyul. Aɣyul yeṭṭef-it s uḍar yeffeɣ-d, yeṛṛa ɣer uxxam-is. Uccen yeqqim kan, ur d-yeḥṣil ara."},
+{t:"2. Tamɣart d ṭṭabɛa",g:"الجدّة تحكي لأحفادها قبل النوم.",x:"Deg yiwet n teɣrib, tamɣart teqqim ɣer tesga. Arraw-is meẓẓiyen usan-d ɣer-s. Tenna-yasen: Ass-a ad wen-d-ḥkuɣ taqsiṭ. Yella yiwen n uqcic ittru deg ṭṭrik. Ass-a yeẓra tafat meqqṛen deg igenni. Ur yessin ara acu-t. Arraw ṭṭesin imi tamɣart tessawal s imeslayen yelhan."},
+{t:"3. Ɛli d tmeẓẓi",g:"علي يتعلّم أن يحفظ دروسه ويساعد أمه.",x:"Ɛli yezzenz ibawen deg lexla. Yal ass, yettwali yimma-s teffeɣ-d s ṣṣbeḥ. Yenna: Ad ɛawneɣ yimma. Yessawel ɣer baba-s, yeṭṭef lexḍem-is. Deg yiḍ, yeɣṛa adlis-is s tafat n ṭṭabla. Ass-a ur yeẓri ara dacu ara yeḍru, maca yerfa-d ṛṛay-is. Yimma-s tefṛeḥ aṭas."},
+{t:"4. Adrar meqqṛen",g:"رحلة إلى الجبل مع الأصدقاء.",x:"Yiwen wass n tegrest, atmaten usan ɣer wadrar. Yeffeɣ-d yiṭij, aman n tala yeṭṭef lberd. Ǧǧan axxam-nsen deg taddart. Ṛuḥen s tuffɣa meqqṛen, ččan tiɣrifin d iɣ. Bdan ad ttɣenin deg wafud. Deg ṣṣbeḥ, uɣalen s lfeṛḥ. Yeẓra yiwen deg-sen aẓru meqqṛen."},
+{t:"5. Taɣect tamellalt",g:"العنزة البيضاء تحمي صغارها.",x:"Yella yiwet n teɣect tamellalt. Tella d iɣersiwen meẓẓiyen. Yal ass tewwi-ten ɣer uḥeqqar. Deg yiwen n wass, yusa-d uccen. Taɣect tenna: Ur ttagad ara, a arraw-iw. Teṭṭef aḍar-is, tesseɛdi-ten ɣer uxxam. Ass-a, tella tefṛeḥ imi arraw-is ɛedlen."},
+{t:"6. Tamezgida n taddart",g:"يوم الجمعة في القرية.",x:"Ass n lǧemɛa, yal yiwen yettaɛref amek ara yeqqim. Irgazen ṛuḥen ɣer tmezgida. Tilawin ḥeḍṛent dɣa ssawlen. Aqcic yeṭṭef afus n baba-s, yeqqen ɣer ssaf. Imam yenna awal yelhan ɣef ṣṣbeḥ. Ticki yeffɣen, ttaxsen yal wa yeẓẓi ɣer uxxam-is."},
+{t:"7. Aseggas amaynut",g:"استعدادات رأس السنة الأمازيغية.",x:"Ass n yennayer, taddart teččur s lfeṛḥ. Timɣarin ssefḍent imensi meqqṛen. Arraw ttebdaten ɣef tmeẓẓi. Yal yiwen yenna: Asegwas amaynut yelhan! Tuɣal tmurt-nneɣ d tafat. Tafat n lǧiha terra lbaḥr d aṭas n ṛṛaḥa deg wul."},
+{t:"8. Ṭṭaǧer d yiwen n wul",g:"التاجر الصادق ينال محبة الجميع.",x:"Yella yiwen n ṭṭaǧer deg tmurt. Iẓṛa yal wa yettwali. Ur yekkis ara ṭṭeɛfen. Yal ass, yettamen aɣ yiwen. Lǧirun-is ttḥebbin-t s lxir. Ass-a yenna: Awal ḥeqq d lǧuhd. Ma dir lxir, ad tafeḍ lxir. Ad iyi-d-tessarem yal yiwen."}
+];
+
+
+/* ================= النطق: تحويل الحروف اللاتينية إلى عربية مشكولة ليقرأها صوت عربي (فهو ينطق ع غ ح خ ق ط ص ض ظ بشكل صحيح) ================= */
+const AR={b:"ب",c:"ش",d:"د",ḍ:"ض",f:"ف",g:"غ",ɣ:"غ",h:"ه",ḥ:"ح",j:"ج",ǧ:"ج",k:"ك",l:"ل",m:"م",n:"ن",q:"ق",r:"ر",ṛ:"ر",s:"س",ṣ:"ص",t:"ت",ṭ:"ط",w:"و",x:"خ",y:"ي",z:"ز",ẓ:"ظ",ɛ:"ع",p:"ب",v:"ف",č:"تش"};
+const VOW={a:"\u064E",i:"\u0650",u:"\u064F"},SUK="\u0652",SHD="\u0651";
+function toArabic(word){
+  const t=[];
+  for(const ch of word.toLowerCase()){
+    if(VOW[ch]||ch==="e"){
+      const last=t[t.length-1];
+      if(last&&!last.vow&&!last.v){last.v=VOW[ch]||SUK}
+      else t.push({c:ch==="i"||ch==="e"?"إ":"أ",v:VOW[ch]||VOW.i,vow:true});
+    }else if(AR[ch]){
+      const last=t[t.length-1];
+      if(last&&last.l===ch&&!last.v&&!last.vow){last.sh=true;continue}
+      t.push({c:AR[ch],l:ch,v:""});
+    }
+  }
+  return t.map(x=>x.c+(x.sh?SHD:"")+(x.v||SUK)).join("");
+}
+const FR={"ɣ":"gh","ɛ":"a","ḥ":"h","ṭ":"t","ḍ":"d","ṣ":"s","ẓ":"z","ṛ":"r","č":"tch","c":"ch","ǧ":"dj","x":"kh","q":"k","w":"ou","u":"ou","g":"gu"};
+const phonFr=s=>[...s.toLowerCase()].map(c=>FR[c]||c).join("");
+let voices=[],warned=false;function loadV(){voices=speechSynthesis.getVoices()}
+if("speechSynthesis" in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+const arVoice=()=>voices.find(v=>v.lang.toLowerCase().replace("_","-").startsWith("ar"));
+function speakRaw(text,rate=.7,lang="ar-SA"){
+  if(!("speechSynthesis" in window)){alert("المتصفح لا يدعم النطق. استعمل Chrome.");return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate;
+  const v=voices.find(v=>v.lang.toLowerCase().replace("_","-").startsWith(lang.slice(0,2)));if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+function speak(text,rate=.7){
+  const words=text.split(/\s+/).map(w=>w.replace(/[.,:;!?"“”()]/g,"")).filter(Boolean);
+  if(arVoice()||!("speechSynthesis" in window)){speakRaw(words.map(toArabic).join(" "),rate,"ar-SA")}
+  else{
+    if(!warned){warned=true;alert("لم أجد صوتاً عربياً في جهازك. فعّل/ثبّت «Google العربية» من إعدادات النطق (Text-to-speech) ليكون النطق أوضح.")}
+    speakRaw(words.map(phonFr).join(" "),rate,"fr-FR");
+  }
+}
+const VNAME={a:"أَ",i:"إِ",u:"أُ",e:"إْ"};
+function speakLetter(l){
+  const t=VNAME[l]||(AR[l]?AR[l]+"َا":l);
+  speakRaw(t+" ... "+t,.55,"ar-SA");
+}
+
+
+function sim(a,b){
+  const m=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)m[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
+    m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return 1-m[a.length][b.length]/Math.max(a.length,b.length,1);
+}
+function skel(s){
+  s=s.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱء]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+   .replace(/[قكغڨگ]/g,"ك").replace(/[طت]/g,"ت").replace(/[ضد]/g,"د").replace(/[صس]/g,"س").replace(/[ظزذ]/g,"ز").replace(/[حهخ]/g,"ح").replace(/ع/g,"ا").replace(/\s/g,"");
+  const c=s.replace(/[اوي]/g,"");return c.length>=2?c:s;
+}
+
+/* ================= أدوات عامة ================= */
+const $=id=>document.getElementById(id);
+let T=false;const has=new Set();
+const clean=w=>w.toLowerCase().replace(/[^\p{L}\p{M}\-]/gu,"");
+const wk=w=>"w:"+clean(w);
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2500)}
+
+/* ================= قاعدة بيانات التسجيلات (IndexedDB) ================= */
+let db;
+const idb=()=>db?Promise.resolve(db):new Promise((res,rej)=>{const r=indexedDB.open("amz-audio",1);r.onupgradeneeded=()=>r.result.createObjectStore("a");r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>rej(r.error)});
+const tx=(m,f)=>idb().then(d=>new Promise((res,rej)=>{const t=d.transaction("a",m),q=f(t.objectStore("a"));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
+const idbPut=(k,b)=>tx("readwrite",s=>s.put(b,k)),idbGet=k=>tx("readonly",s=>s.get(k)),idbDel=k=>tx("readwrite",s=>s.delete(k)),idbKeys=()=>tx("readonly",s=>s.getAllKeys());
+
+/* ================= التشغيل: تسجيلك أولاً، وإلا الصوت الآلي ================= */
+let cur=null;
+async function playKey(k){
+  const b=await idbGet(k);if(!b)return false;
+  if(cur)cur.pause();speechSynthesis.cancel();
+  const u=URL.createObjectURL(b);cur=new Audio(u);cur.onended=()=>URL.revokeObjectURL(u);cur.play().catch(()=>toast("اضغط مرة أخرى للتشغيل"));return true;
+}
+function sayWord(w,rate=.5){const k=wk(w);has.has(k)?playKey(k):speak(w,rate)}
+function sayL(l){const k="l:"+l;has.has(k)?playKey(k):speakLetter(l)}
+function sayStory(i){const k="st:"+i;has.has(k)?playKey(k):speak(STORIES[i].x,.6)}
+
+/* ================= التسجيل ================= */
+let mr=null,rk=null;
+async function toggleRec(k){
+  if(mr){const same=rk===k;stopRec();if(same)return;await new Promise(r=>setTimeout(r,400))}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast("اسمح للمتصفح باستعمال الميكروفون");return}
+  const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||"";
+  const m=new MediaRecorder(st,mime?{mimeType:mime}:{}),ch=[];mr=m;rk=k;
+  m.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  m.onstop=async()=>{
+    st.getTracks().forEach(t=>t.stop());if(mr===m){mr=null;rk=null}
+    const b=new Blob(ch,{type:m.mimeType||"audio/webm"});
+    if(b.size>1000){await idbPut(k,b);has.add(k);toast("✅ تم الحفظ")}else toast("التسجيل قصير جداً");
+    refresh(k);stats();
+  };
+  m.start();refresh(k);
+}
+function stopRec(){if(mr&&mr.state!=="inactive")mr.stop()}
+const rcInner=k=>{const on=rk===k,h=has.has(k);return `<button class="rb ${on?"on":""}" data-a="rec">${on?"⏹ إيقاف":h?"🎙 إعادة":"🎙 سجّل"}</button>`+(h?`<button class="rb pl" data-a="play">▶</button><button class="rb dl" data-a="del">🗑</button>`:"")};
+const rc=k=>`<span class="rc" data-k="${k}">${rcInner(k)}</span>`;
+function refresh(k){document.querySelectorAll(`.rc[data-k="${CSS.escape(k)}"]`).forEach(e=>{e.innerHTML=rcInner(k);const p=e.closest(".lt,.row2");if(p&&!p.classList.contains("lt"))p.classList.toggle("done",has.has(k))})}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const k=b.closest(".rc").dataset.k,a=b.dataset.a;
+  if(a==="rec")toggleRec(k);
+  else if(a==="play")playKey(k);
+  else if(a==="del"&&confirm("حذف هذا التسجيل؟")){await idbDel(k);has.delete(k);refresh(k);stats()}
+});
+
+/* ================= الإحصائيات ================= */
+function wordsStory(i){const s=new Set();STORIES[i].x.split(/\s+/).forEach(w=>{const c=clean(w);if(c)s.add(c)});return [...s]}
+function allKeys(){
+  const s=new Set();LETTERS.forEach(([l,,e])=>{s.add("l:"+l);s.add(wk(e))});
+  STORIES.forEach((_,i)=>{s.add("st:"+i);wordsStory(i).forEach(w=>s.add("w:"+w))});
+  getWords().forEach(o=>s.add(wk(o.w)));return s;
+}
+function stats(){
+  const ks=[...allKeys()],n=ks.filter(k=>has.has(k)).length;
+  $("chip").textContent=`🎙 ${n} / ${ks.length}`;
+  if($("pbar")){$("pbar").style.width=(n/ks.length*100)+"%";$("pstat").textContent=`تم تسجيل ${n} من ${ks.length} عنصراً (حروف، كلمات، قصص)`}
+}
+
+/* ================= الحروف ================= */
+function renderLetters(){
+  $("h-letters").textContent=T?"سجّل صوت كل حرف ثم كلمة المثال. الأخضر = تم التسجيل":"اضغط «الحرف» لتسمع صوته، و«الكلمة» لتسمع كلمة المثال";
+  $("letters").innerHTML=LETTERS.map(([l,a,e,m])=>{const lk="l:"+l,wkk=wk(e);
+   return `<div class="lt ${T&&has.has(lk)&&has.has(wkk)?"done":""}">
+    <div class="lg">${l}</div><div class="la">${a}</div>
+    <div class="row"><button class="pb" onclick="sayL('${l}')">🔊 الحرف</button></div>${T?`<div class="row">${rc(lk)}</div>`:""}
+    <div class="ex">${e}<small>${m}</small></div>
+    <div class="row"><button class="pb y" onclick="sayWord('${e}')">🔊 الكلمة</button></div>${T?`<div class="row">${rc(wkk)}</div>`:""}</div>`}).join("");
+}
+
+/* ================= القصص ================= */
+function renderStories(){
+  $("h-stories").textContent=T?"سجّل النص كاملاً، ثم كل كلمة من كلمات القصة على حدة (ببطء)":"افتح قصة ثم اضغط على أي كلمة لتسمعها 🐢";
+  $("stories").innerHTML=STORIES.map((s,i)=>{
+    const body=T?`<p class="g">📝 ${s.g}</p><div class="txt">${s.x}</div>
+      <div class="row2" style="margin-bottom:8px"><b>🎙 النص كاملاً</b>${rc("st:"+i)}</div>
+      <div class="wg">${wordsStory(i).map(w=>`<div class="row2 ${has.has("w:"+w)?"done":""}"><b>${w}</b>${rc("w:"+w)}</div>`).join("")}</div>`
+     :`<p class="g">📝 ${s.g}</p><div class="txt">${s.x.split(/\s+/).map(w=>`<span class="w" onclick="tapW(this)">${w}</span>`).join(" ")}</div>
+      <div class="row"><button class="pb y" onclick="sayStory(${i})">🔊 اسمع القصة كاملة</button></div>`;
+    return `<div class="card story" id="s${i}"><div class="hd" onclick="this.parentNode.classList.toggle('open')"><div class="num">${i+1}</div><div style="flex:1"><h3>${s.t.replace(/^\d+\.\s*/,"")}</h3></div><span>▾</span></div><div class="bd">${body}</div></div>`}).join("");
+}
+function tapW(el){document.querySelectorAll(".w.hl").forEach(x=>x.classList.remove("hl"));el.classList.add("hl");sayWord(el.textContent.replace(/[.,:;!?]/g,""),.4)}
+
+/* ================= قائمة الكلمات ================= */
+function getWords(){
+  const raw=localStorage.getItem("amz_words")||DEFAULT_WORDS,seen=new Set(),out=[];
+  raw.split("\n").forEach(l=>{const p=l.trim().split(/[|\t;,]/).map(x=>x.trim());if(!p[0])return;const k=p[0].toLowerCase();if(seen.has(k))return;seen.add(k);out.push({w:p[0],a:p[1]||"",m:p[2]||""})});
+  return out;
+}
+function fillWords(){
+  const q=$("q").value.trim().toLowerCase(),only=$("onlyNew").checked;
+  $("wlist").innerHTML=getWords().filter(o=>(!q||o.w.toLowerCase().includes(q)||o.m.includes(q))&&(!only||!has.has(wk(o.w)))).map(o=>
+   `<div class="row2 ${has.has(wk(o.w))?"done":""}"><div><b>${o.w}</b><br><small>${o.a} · ${o.m}</small></div>${rc(wk(o.w))}</div>`).join("")||"<p class='hint'>لا توجد نتائج</p>";
+}
+function renderWords(){$("wl").value=localStorage.getItem("amz_words")||DEFAULT_WORDS;$("wcount").textContent="(الحالي: "+getWords().length+" كلمة)";fillWords()}
+function addWord(){
+  const w=$("qw").value.trim();if(!w)return;
+  const cur=$("wl").value.trim(),line=[w,$("qa").value.trim(),$("qm").value.trim()].join("|");
+  localStorage.setItem("amz_words",(cur?cur+"\n":"")+line);localStorage.removeItem(KEY);
+  ["qw","qa","qm"].forEach(i=>$(i).value="");renderWords();stats();$("qw").focus();toast("تمت الإضافة ✅")
+}
+async function importWords(f){
+  if(!f)return;const t=(await f.text()).replace(/^\uFEFF/,"").trim();if(!t)return;
+  const base=localStorage.getItem("amz_words")||"";
+  localStorage.setItem("amz_words",(base?base+"\n":"")+t);localStorage.removeItem(KEY);
+  renderWords();stats();toast("تم رفع الكلمات ✅ ("+getWords().length+")");
+}
+function saveWords(){const v=$("wl").value.trim();if(!v)return;localStorage.setItem("amz_words",v);localStorage.removeItem(KEY);toast("تم حفظ "+getWords().length+" كلمة ✅");renderWords();stats()}
+function resetWords(){localStorage.removeItem("amz_words");localStorage.removeItem(KEY);renderWords();stats()}
+
+/* ================= المهام اليومية ================= */
+const KEY="amz_v2";
+const today=()=>new Date().toISOString().slice(0,10);
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(s){localStorage.setItem(KEY,JSON.stringify(s))}
+function state(){
+  let s=load();const W=getWords();
+  if(s.date!==today()){
+    let used=s.used||[];let pool=W.map(x=>x.w).filter(w=>!used.includes(w));
+    if(pool.length<Math.min(30,W.length)){used=[];pool=W.map(x=>x.w)}
+    pool.sort(()=>Math.random()-.5);const ids=pool.slice(0,30);
+    s={date:today(),ids,i:0,used:used.concat(ids)};save(s);
+  }
+  return s;
+}
+let fails=0,rec=null,listening=false;
+function renderTask(){
+  const s=state(),W=getWords(),box=$("task");
+  if(s.i>=s.ids.length){box.innerHTML=`<div class="done-box"><div class="e">🎉</div><div class="ar">أكملت مهامك اليوم!</div><div class="mean">عُد غدًا لتحصل على 30 كلمة جديدة 🌟</div></div>`;return}
+  const o=W.find(x=>x.w===s.ids[s.i])||{w:s.ids[s.i],a:"",m:""};
+  box.innerHTML=`<div class="bar"><i style="width:${s.i/s.ids.length*100}%"></i></div><div class="mean">${s.i+1} / ${s.ids.length}</div>
+   <div class="big" id="cur" data-a="${o.a}">${o.w}</div><div class="ar">${o.a}</div><div class="mean">${o.m}</div>
+   <div class="msg" id="msg">اضغط على الميكروفون وانطق الكلمة</div>
+   <div class="row"><button class="pb y" onclick="sayWord($('cur').textContent,.5)">🔊 استمع</button>
+   <button class="pb" id="mic" onclick="listen()">🎤 انطق</button>
+   <button class="pb gr" id="skip" style="display:none" onclick="next()">تخطّي ⏭</button></div>`;
+  setTimeout(()=>{if(!T)sayWord(o.w,.5)},300);
+}
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$("msg").textContent="استعمل متصفح Chrome ليعمل الميكروفون";return}
+  if(listening)return;
+  rec=new SR();rec.lang="ar-DZ";rec.maxAlternatives=5;rec.interimResults=false;
+  const msg=$("msg"),mic=$("mic"),c=$("cur");
+  const targets=[skel(toArabic(c.textContent))];if(c.dataset.a)targets.push(skel(c.dataset.a));
+  listening=true;mic.textContent="🔴 أستمع...";msg.className="msg";msg.textContent="تكلّم الآن...";
+  rec.onresult=e=>{let best=0;for(const r of e.results[0])for(const t of targets)best=Math.max(best,sim(skel(r.transcript),t));best>=0.67?good():bad()};
+  rec.onerror=()=>{msg.className="msg no";msg.textContent="لم أسمع جيدًا، حاول مرة أخرى"};
+  rec.onend=()=>{listening=false;mic.textContent="🎤 انطق"};
+  rec.start();
+}
+function good(){
+  $("msg").className="msg ok";$("msg").textContent="✅ جيد! أحسنت";fails=0;
+  sayWord($("cur").textContent,.6);
+  setTimeout(()=>{speakRaw("جيد",.9,"ar-SA");setTimeout(next,1200)},1500);
+}
+function bad(){fails++;$("msg").className="msg no";$("msg").textContent="❌ حاول مرة أخرى";if(fails>=3)$("skip").style.display="inline-block"}
+function next(){const s=state();s.i++;save(s);fails=0;renderTask()}
+function resetDay(){localStorage.removeItem(KEY);toast("تمت إعادة مهام اليوم");renderTask()}
+
+/* ================= نسخ احتياطي ================= */
+async function exportAll(){
+  const ks=await idbKeys(),audio={};
+  for(const k of ks){const b=await idbGet(k);audio[k]=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,words:localStorage.getItem("amz_words"),audio})],{type:"application/json"}));
+  a.download="azul-backup.json";a.click();
+}
+async function importAll(f){
+  if(!f)return;try{
+    const d=JSON.parse(await f.text());if(d.words)localStorage.setItem("amz_words",d.words);
+    for(const [k,u] of Object.entries(d.audio||{})){await idbPut(k,await (await fetch(u)).blob());has.add(k)}
+    toast("✅ تم الاستيراد");renderAll();
+  }catch(e){toast("ملف غير صالح")}
+}
+
+/* ================= الأوضاع والتنقل ================= */
+function askPin(){
+  const p=localStorage.getItem("amz_pin");
+  if(p===null){const n=prompt("اختر رمزاً سرياً لوضع المعلم (اتركه فارغاً لعدم استعماله):");if(n===null)return false;localStorage.setItem("amz_pin",n);return true}
+  return p===""||prompt("أدخل رمز المعلم:")===p;
+}
+function changePin(){const n=prompt("الرمز الجديد (فارغ = بدون رمز):");if(n!==null){localStorage.setItem("amz_pin",n);toast("تم التغيير")}}
+function toggleMode(){
+  if(!T&&!askPin())return;
+  stopRec();T=!T;document.body.classList.toggle("t",T);
+  $("modeBtn").textContent=T?"🎓 وضع الطالب":"👨‍🏫 وضع المعلم";
+  $("sub").textContent=T?"وضع المعلم – سجّل النطق":"تعلّم قراءة الأمازيغية بالحروف اللاتينية";
+  renderAll();
+}
+const NAV={s:[["letters","🔤","الحروف"],["stories","📖","القصص"],["tasks","✅","مهام اليوم"]],t:[["letters","🔤","الحروف"],["stories","📖","القصص"],["words","📝","الكلمات"],["backup","💾","النسخ"]]};
+function go(n){
+  stopRec();speechSynthesis.cancel();
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+n));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===n));
+  if(n==="tasks")renderTask();
+}
+function renderAll(){
+  $("nav").innerHTML=NAV[T?"t":"s"].map(([n,i,t])=>`<button data-p="${n}" onclick="go('${n}')"><span>${i}</span>${t}</button>`).join("");
+  renderLetters();renderStories();if(T){renderWords();stats()}
+  go("letters");
+}
+idbKeys().then(ks=>ks.forEach(k=>has.add(k))).catch(()=>{}).finally(()=>{renderAll()});
+</script>
+</body>
+</html>
