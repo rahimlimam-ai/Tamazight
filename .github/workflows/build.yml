@@ -33,6 +33,75 @@ jobs:
           npx cap add android
           npx cap copy android
 
+      - name: Enable microphone permissions and WebView audio capture
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          xml = p.read_text(encoding="utf-8")
+          perms = [
+              '<uses-permission android:name="android.permission.RECORD_AUDIO" />',
+              '<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />',
+          ]
+          for perm in perms:
+              if perm not in xml:
+                  xml = xml.replace("<manifest ", "<manifest ", 1)
+                  if "<application" in xml:
+                      xml = xml.replace("<application", perm + "\n    <application", 1)
+          p.write_text(xml, encoding="utf-8")
+          PY
+
+          MAIN_JAVA=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
+          cat <<'EOF' > "$MAIN_JAVA"
+          package com.example.tamazight4am;
+
+          import android.Manifest;
+          import android.content.pm.PackageManager;
+          import android.os.Bundle;
+          import android.webkit.PermissionRequest;
+          import android.webkit.WebChromeClient;
+          import androidx.core.app.ActivityCompat;
+          import androidx.core.content.ContextCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              private static final int REQ_AUDIO = 1001;
+
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  ensureAudioPermission();
+
+                  if (this.bridge != null && this.bridge.getWebView() != null) {
+                      this.bridge.getWebView().setWebChromeClient(new WebChromeClient() {
+                          @Override
+                          public void onPermissionRequest(final PermissionRequest request) {
+                              runOnUiThread(() -> {
+                                  if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.RECORD_AUDIO)
+                                          != PackageManager.PERMISSION_GRANTED) {
+                                      ensureAudioPermission();
+                                  }
+                                  request.grant(request.getResources());
+                              });
+                          }
+                      });
+                  }
+              }
+
+              private void ensureAudioPermission() {
+                  if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+                          != PackageManager.PERMISSION_GRANTED) {
+                      ActivityCompat.requestPermissions(
+                          this,
+                          new String[]{Manifest.permission.RECORD_AUDIO},
+                          REQ_AUDIO
+                      );
+                  }
+              }
+          }
+          EOF
+
       - name: Build Debug APK
         run: |
           cd android
